@@ -142,6 +142,7 @@ others copy again. See [Installing the skills](./install.md).
 | The FIPS module snapshot (it is dated: refresh it from Chainguard's FIPS commitment page) | `skills/chainguard-fips-review/references/fips-modules.md` |
 | FIPS code-scan rules, including your own in the `ORG-` ID range | `skills/chainguard-fips-review/references/fips-code-patterns.md` |
 | The weak-crypto patterns a migration checks | The "Crypto check" section of each migration skill, with a matching line in `tests/crypto-check/` |
+| Whose signed commits a pull request to this repository may carry | `.chainguard/source.yaml` (see [Checks and CI](./ci.md#commit-signing)) |
 
 ## Restricted and air-gapped networks
 

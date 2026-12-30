@@ -1,0 +1,18 @@
+# Commit signing policy, read by Chainguard Guardener's Commit Verification.
+# See docs/ci.md.
+#
+# Every commit in a pull request must carry a Sigstore (gitsign) signature from a
+# chainguard.dev email address that signed in through Google. Nothing else is
+# accepted: no GPG key, and not the key GitHub signs with when it creates a commit
+# in the web interface.
+#
+# In your own copy, replace the address pattern with your organization's.
+spec:
+  authorities:
+    - keyless:
+        url: https://fulcio.sigstore.dev
+        identities:
+          - subjectRegExp: '^[^@]+@chainguard\.dev$'
+            issuer: https://accounts.google.com
+      ctlog:
+        url: https://rekor.sigstore.dev

@@ -168,6 +168,27 @@ skipped, reports no result of its own.
 Pull requests from forks are checked too, without waiting for approval. These checks
 hold no credential and cannot reach the network.
 
+## Commit signing
+
+Linking the Chainguard App adds a second result to every pull request:
+**Enforce - Commit Signing**, from Chainguard Guardener. It reads
+[`.chainguard/source.yaml`](../.chainguard/source.yaml), which lists whose signatures
+count.
+
+In this repository, every commit in a pull request must be signed with
+[gitsign](https://github.com/sigstore/gitsign) by a `chainguard.dev` email address
+that signed in through Google. Nothing else is accepted. That includes the key GitHub
+signs with when it creates a commit for you, so make changes on your own machine and
+sign them there, not in the web editor.
+
+**In your own copy, replace the address pattern** in `.chainguard/source.yaml` with
+your organization's. Without the file, the check reports "no policy found" and is
+skipped. To make a failing result block a merge, add **Enforce - Commit Signing** as a
+required status check on `main`.
+
+Chainguard documents the policy format under
+[Commit Verification](https://www.chainguard.dev/docs/chainguard/guardener/github/commit-verification/).
+
 ## Prefer GitHub Actions?
 
 The repository keeps a workflow that runs the same checks:
